@@ -1,0 +1,15 @@
+---
+layout: default
+title: Tags
+permalink: /tags/
+---
+{% assign tags = site.tags | sort %}
+<p class="intro">
+  {% for t in tags %}<a class="tag" href="#{{ t[0] | slugify }}">{{ t[0] }} <small>{{ t[1].size }}</small></a>{% endfor %}
+</p>
+{% for t in tags %}
+  <h2 id="{{ t[0] | slugify }}">{{ t[0] }}</h2>
+  {% for post in t[1] %}
+    {% include card.html post=post %}
+  {% endfor %}
+{% endfor %}

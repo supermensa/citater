@@ -1,0 +1,19 @@
+title: Citater
+description: Ting jeg har læst og tænkt over.
+lang: da
+
+# Hvis repoet hedder "ditnavn.github.io", så sæt baseurl til ""
+# Ellers skal den være "/" + repo-navnet, fx "/citater"
+baseurl: "/citater"
+
+permalink: /:year/:month/:day/:title/
+timezone: Europe/Copenhagen
+
+plugins:
+  - jekyll-feed
+
+feed:
+  path: feed.xml
+
+exclude:
+  - README.md

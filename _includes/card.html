@@ -1,0 +1,12 @@
+{% assign p = include.post %}
+<article class="card" id="{{ p.id | slugify }}">
+  <div class="body">{{ include.body | default: p.content }}</div>
+  <footer>
+    <a class="source" href="{{ p.link | default: p.source_url }}">{{ p.title }}</a>
+    {% if p.source_site != "" %}<span class="site">{{ p.source_site }}</span>{% endif %}
+    <span class="meta">
+      <a href="{{ p.url | relative_url }}">{{ p.date | date: "%-d/%-m %Y" }}</a>
+      {% for t in p.tags %}<a class="tag" href="{{ '/tags/' | relative_url }}#{{ t | slugify }}">{{ t }}</a>{% endfor %}
+    </span>
+  </footer>
+</article>

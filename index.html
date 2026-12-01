@@ -1,0 +1,9 @@
+---
+layout: default
+---
+<p class="intro">{{ site.description }}</p>
+{% for post in site.posts %}
+  {% include card.html post=post %}
+{% else %}
+  <p class="empty">Ingen citater endnu. Markér noget på nettet og tryk Alt+Shift+Q.</p>
+{% endfor %}
