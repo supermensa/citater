@@ -1,5 +1,10 @@
 {% assign p = include.post %}
 <article class="card" id="{{ p.id | slugify }}">
+  {% if p.image %}
+  <figure class="shot">
+    <a href="{{ p.image | relative_url }}"><img src="{{ p.image | relative_url }}" alt="{{ p.image_alt | escape }}" loading="lazy"></a>
+  </figure>
+  {% endif %}
   <div class="body">{{ include.body | default: p.content }}</div>
   <footer>
     <a class="source" href="{{ p.link | default: p.source_url }}">{{ p.title }}</a>
