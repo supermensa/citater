@@ -2,7 +2,7 @@
 <article class="card" id="{{ p.id | slugify }}">
   {% if p.image %}
   <figure class="shot">
-    <a href="{{ p.image | relative_url }}"><img src="{{ p.image | relative_url }}" alt="{{ p.image_alt | escape }}" loading="lazy"></a>
+    <a href="{{ p.image | relative_url }}"><img src="{{ p.image | relative_url }}" alt="{{ p.image_alt | escape }}"{% if p.image_width %} width="{{ p.image_width }}"{% endif %} loading="lazy"></a>
   </figure>
   {% endif %}
   <div class="body">{{ include.body | default: p.content }}</div>
