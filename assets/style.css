@@ -1,12 +1,14 @@
 :root {
-  --bg: #faf8f4;
+  --bg: #f3efe7;
+  --paper: #fffefb;
+  --edge: #d3ccbf;
   --ink: #1f1f1f;
   --muted: #7a756d;
   --line: #e6e1d8;
   --accent: #b4532a;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #161513; --ink: #ece8e1; --muted: #9a948a; --line: #2c2a26; --accent: #e38a5f; }
+  :root { --bg: #121110; --paper: #211f1c; --edge: #3d3a34; --ink: #ece8e1; --muted: #9a948a; --line: #2c2a26; --accent: #e38a5f; }
 }
 * { box-sizing: border-box; }
 body {
@@ -16,7 +18,7 @@ body {
   font: 17px/1.6 system-ui, sans-serif;
 }
 a { color: inherit; }
-header.site, main { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+header.site, main { margin: 0 auto; padding: 0 clamp(20px, 2.5vw, 56px); }
 .single header.site, .single main { max-width: 680px; }
 header.site {
   display: flex; justify-content: space-between; align-items: flex-start;
@@ -63,13 +65,23 @@ h2 { font: 700 20px Georgia, serif; margin: 48px 0 8px; }
 .card .meta a { color: var(--muted); text-decoration: none; }
 .card .meta a:hover { color: var(--accent); }
 
-/* To spalter, der fyldes uafhængigt af hinanden, se assets/wall.js */
-.wall { display: flex; flex-wrap: wrap; border-top: 3px solid var(--ink); }
+/* Klippene ligger som stykker papir i spalter, der fyldes uafhængigt af
+   hinanden. Antallet af spalter følger vinduets bredde, se assets/wall.js */
+.wall {
+  --gap: 28px;
+  display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--gap);
+  border-top: 3px solid var(--ink); padding: var(--gap) 0;
+}
 .wall > .card { flex: 0 0 100%; }
-.wall.measuring { align-items: flex-start; }
-.col { flex: 1 1 0; min-width: 0; }
-.col + .col { margin-left: 28px; padding-left: 28px; border-left: 1px solid var(--line); }
-.col .card:last-child { border-bottom: 0; }
+.col { flex: 1 1 0; min-width: 0; display: grid; gap: var(--gap); }
+.wall .card {
+  min-width: 0; padding: 18px 18px 16px;
+  background: var(--paper); border: 1px solid var(--edge);
+}
+@media (max-width: 759px) {
+  .wall { --gap: 20px; }
+  .wall .card { padding: 14px 14px 12px; }
+}
 
 .tag {
   display: inline-block; margin: 0 6px 6px 0; padding: 1px 9px;
