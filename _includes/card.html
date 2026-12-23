@@ -1,17 +1,16 @@
 {% assign p = include.post %}
-<article class="card" id="{{ p.id | slugify }}">
+{% include kind.html post=p body=include.body %}
+<article class="card{% if is_short %} short{% endif %}" id="{{ p.id | slugify }}">
   {% if p.image %}
   <figure class="shot">
-    <a href="{{ p.image | relative_url }}"><img src="{{ p.image | relative_url }}" alt="{{ p.image_alt | escape }}"{% if p.image_width %} width="{{ p.image_width }}"{% endif %} loading="lazy"></a>
+    <a href="{{ p.image | relative_url }}"><img src="{{ p.image | relative_url }}" alt="{{ p.image_alt | escape }}"{% if p.image_width %} width="{{ p.image_width }}"{% endif %}{% unless include.eager %} loading="lazy"{% endunless %}></a>
   </figure>
   {% endif %}
   <div class="body">{{ include.body | default: p.content }}</div>
   <footer>
     <a class="source" href="{{ p.link | default: p.source_url }}">{{ p.title }}</a>
-    {% if p.source_site != "" %}<span class="site">{{ p.source_site }}</span>{% endif %}
     <span class="meta">
-      <a href="{{ p.url | relative_url }}">{{ p.date | date: "%-d/%-m %Y" }}</a>
-      {% for t in p.tags %}<a class="tag" href="{{ '/tags/' | relative_url }}#{{ t | slugify }}">{{ t }}</a>{% endfor %}
+      {% if p.source_site != "" %}{{ p.source_site }} · {% endif %}<a href="{{ p.url | relative_url }}">{{ p.date | date: "%-d/%-m %Y" }}</a>{% for t in p.tags %} · <a href="{{ '/tags/' | relative_url }}#{{ t | slugify }}">{{ t }}</a>{% endfor %}
     </span>
   </footer>
 </article>

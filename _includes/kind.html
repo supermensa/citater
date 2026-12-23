@@ -1,0 +1,10 @@
+{%- comment -%}
+Sætter "is_short", når selve citatet er på højst 120 tegn.
+Kommentaren tæller ikke med.
+{%- endcomment -%}
+{%- assign kind_html = include.body | default: include.post.content -%}
+{%- assign is_short = false -%}
+{%- if kind_html contains "<blockquote" -%}
+  {%- assign quote_size = kind_html | split: "</blockquote>" | first | strip_html | strip | size -%}
+  {%- if quote_size <= 120 -%}{%- assign is_short = true -%}{%- endif -%}
+{%- endif -%}

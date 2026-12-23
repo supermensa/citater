@@ -9,7 +9,6 @@ permalink: /tags/
 </p>
 {% for t in tags %}
   <h2 id="{{ t[0] | slugify }}">{{ t[0] }}</h2>
-  {% for post in t[1] %}
-    {% include card.html post=post %}
-  {% endfor %}
+  {% assign tag_posts = t[1] %}
+  {% include wall.html posts=tag_posts %}
 {% endfor %}

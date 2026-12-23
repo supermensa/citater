@@ -1,0 +1,6 @@
+{%- comment -%} Klip, nyeste først. assets/wall.js fordeler dem i to spalter på brede skærme. {%- endcomment -%}
+<div class="wall">
+{% for wall_post in include.posts %}
+  {% include card.html post=wall_post eager=true %}
+{% endfor %}
+</div>

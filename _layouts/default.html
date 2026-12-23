@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title and page.layout == "quote" %}{{ page.title }} · {% endif %}{{ site.title }}</title>
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+  <script src="{{ '/assets/wall.js' | relative_url }}" defer></script>
   {% feed_meta %}
 </head>
-<body>
+<body{% if page.layout == "quote" %} class="single"{% endif %}>
   <header class="site">
     <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
     <nav>

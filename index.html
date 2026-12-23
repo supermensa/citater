@@ -1,9 +1,9 @@
 ---
 layout: default
 ---
-<p class="intro">{{ site.description }}</p>
-{% for post in site.posts %}
-  {% include card.html post=post %}
+<p class="tagline">{{ site.description }}</p>
+{% if site.posts.size > 0 %}
+  {% include wall.html posts=site.posts %}
 {% else %}
   <p class="empty">Ingen citater endnu. Markér noget på nettet og tryk Alt+Shift+Q.</p>
-{% endfor %}
+{% endif %}
